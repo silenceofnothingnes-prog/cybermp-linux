@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# CyberMP on Linux. Options: --stop  --path  --help
+set -uo pipefail
+. "$HOME/.local/share/cybermp-linux/common.sh" || exit 1
+
+case "${1:-}" in
+  --help|-h)
+    echo "cybermp          start the launcher / запустить лаунчер"
+    echo "cybermp --path   game path to enter in the launcher / путь к игре для лаунчера"
+    echo "cybermp --stop   close everything running in the game's prefix / закрыть зависшее"
+    echo "Env: PROTON_LOG=1  CYBERMP_GPU=any  CYBERMP_PROTON=/dir  CYBERMP_STEAM_ROOT=/dir"
+    exit 0 ;;
+esac
+find_all
+case "${1:-}" in
+  --path) game_win_path; exit 0 ;;
+  --stop)
+    # Also closes regular Cyberpunk 2077: it shares this prefix.
+    stop_prefix
+    if prefix_busy; then
+      die "Could not stop it. If processes are stuck in the GPU driver, reboot. / Не закрылось: помогает перезагрузка."
+    fi
+    echo "Stopped. / Закрыто."; exit 0 ;;
+esac
+
+[[ -f $LAUNCHER ]] || die "Run install.sh first. / Сначала запусти install.sh."
+pgrep -x steam >/dev/null || die "Start Steam first. / Сначала запусти Steam."
+take_lock || die "CyberMP is already running. If it hangs: cybermp --stop / CyberMP уже запущен. Если завис: cybermp --stop"
+prefix_busy && die "Close Cyberpunk 2077 first. If it hangs: cybermp --stop / Сначала закрой Cyberpunk. Если завис: cybermp --stop"
+
+setup_env
+link_dlls
+export WINEPATH='C:\users\steamuser\AppData\Local\Programs\cybermp-launcher\resources\mp\bin'
+cd "$LAUNCHER_DIR" || exit 1
+# Software rendering for the launcher window only; the game itself still uses the GPU.
+run_proton "$LAUNCHER" --disable-gpu --disable-gpu-compositing "$@"
