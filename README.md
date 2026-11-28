@@ -46,7 +46,7 @@
 
 ### Что проверено
 
-Этим способом (через более раннюю версию скрипта) мод запускался и работал на сервере на одной машине. Установка и запуск лаунчера проверены из этого пакета, вход на сервер из него пока нет. Машина: Garuda Linux, RTX 3050 Laptop (драйвер 620.73), Proton Experimental 11.0, CyberMP 1.0.4. Другие дистрибутивы, видеокарты AMD/Intel, другие версии Proton и Steam Deck не проверялись.
+Установка и запуск лаунчера проверены на одной машине, вход на сервер из этого пакета подтвердил автор. Машина: Garuda Linux, RTX 3050 Laptop (драйвер 620.73), Proton Experimental 11.0, CyberMP 1.0.4. Другие дистрибутивы, видеокарты AMD/Intel, другие версии Proton и Steam Deck не проверялись.
 
 ## English
 
@@ -92,7 +92,7 @@ Anti-cheat: these scripts do not change or bypass it. Servers that require EAC m
 
 ### Tested
 
-With this method (an earlier version of the script) the mod ran and was played on a server on one machine. Installing and starting the launcher were tested with this package, joining a server was not yet. Machine: Garuda Linux, RTX 3050 Laptop (driver 620.73), Proton Experimental 11.0, CyberMP 1.0.4. Other distributions, AMD/Intel GPUs, other Proton versions and Steam Deck are untested.
+Installing and starting the launcher were tested on one machine, and the author reports joining a server with this package. Machine: Garuda Linux, RTX 3050 Laptop (driver 620.73), Proton Experimental 11.0, CyberMP 1.0.4. Other distributions, AMD/Intel GPUs, other Proton versions and Steam Deck are untested.
 
 ## License
 
