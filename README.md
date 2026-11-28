@@ -23,8 +23,10 @@
        git clone https://github.com/silenceofnothingnes-prog/cybermp-linux.git
        bash cybermp-linux/install.sh
 
-3. Открой CyberMP из меню приложений. Если лаунчер спросит, где игра, вставь путь, который показал установщик (ещё раз: `~/.local/bin/cybermp --path`).
-4. Выбери сервер и подключись. Первая загрузка может быть долгой.
+3. Нажми Enter. Установщик сам скачает CyberMP (813 МБ) с официального GitHub, укажет лаунчеру путь к игре и запустит его. Отдельно ничего скачивать не нужно.
+4. Выбери сервер и подключись. Первая загрузка может быть долгой. В следующий раз запускай CyberMP из меню приложений.
+
+Если официальный `cybermp-launcher-…-x64.nsis.7z` последней версии лежит рядом с `install.sh`, он берётся вместо скачивания.
 
 Обновить мод: снова `bash install.sh`. Удалить: `bash uninstall.sh`.
 
@@ -69,8 +71,10 @@ Not affiliated with CyberMP or CD PROJEKT RED.
        git clone https://github.com/silenceofnothingnes-prog/cybermp-linux.git
        bash cybermp-linux/install.sh
 
-3. Open CyberMP from the app menu. If the launcher asks for the game, paste the path the installer printed (again: `~/.local/bin/cybermp --path`).
-4. Pick a server and connect. The first load can take a while.
+3. Press Enter. The installer downloads CyberMP (813 MB) from its official GitHub, sets the game path and starts the launcher. Nothing else to download.
+4. Pick a server and connect. The first load can take a while. Next time start CyberMP from the app menu.
+
+If the official `cybermp-launcher-…-x64.nsis.7z` of the latest version is next to `install.sh`, it is used instead of downloading.
 
 Update: run `bash install.sh` again. Remove: `bash uninstall.sh`.
 

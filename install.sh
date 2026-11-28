@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Installs CyberMP into the Proton prefix of the Steam copy of Cyberpunk 2077. Run again to update.
-# No root. Options: --archive FILE (use a downloaded .nsis.7z)  --yes
+# No root. Options: --archive FILE (use a downloaded .nsis.7z)  --yes (no question)  --no-start
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 . "$HERE/common.sh"
-ARCHIVE="" YES=""
+ARCHIVE="" YES="" START=1
 while (($#)); do
   case $1 in
     --archive) ARCHIVE=$(readlink -f "${2:?--archive needs a file}"); shift 2 ;;
     --yes) YES=1; shift ;;
+    --no-start) START=""; shift ;;
     *) die "Unknown option: $1" ;;
   esac
 done
@@ -53,14 +54,16 @@ sys.exit(not ((ms >> 16, ms & 0xffff) >= (14, 40)))
 PY
 }
 
+# A launcher archive shipped next to this script is used instead of downloading it.
+[[ -z $ARCHIVE && -f $HERE/$NAME ]] && ARCHIVE="$HERE/$NAME"
+
 echo
 echo "Will download / будет скачано:"
 [[ -n $ARCHIVE ]] || echo "  - CyberMP $TAG, $((SIZE / 1000000)) MB, github.com/$REPO"
 vc_ok || echo "  - Microsoft Visual C++ 2015-2022 x64, ~25 MB, aka.ms (silent install = you accept Microsoft's license)"
 echo "It is installed into the game's Proton prefix. / Всё ставится в префикс игры."
 if [[ -z $YES ]]; then
-  read -r -p "Continue / продолжить? [y/N] " a
-  [[ $a == [yYдД]* ]] || exit 1
+  read -r -p "Press Enter to install, Ctrl+C to cancel. / Enter: установить, Ctrl+C: отмена. " _
 fi
 
 if (( $(df -Pk "$PREFIX" | awk 'NR==2{print $4}') < 4000000 )); then
@@ -138,6 +141,24 @@ Terminal=false
 DESK
 
 echo
-say "Done. Start CyberMP from the app menu. / Готово. Запускай CyberMP из меню приложений."
-say "Game path for the launcher / путь к игре для лаунчера:"
-game_win_path
+# Tell the launcher where the game is, unless it already has a path. Other settings stay as they are.
+CONF="$PREFIX/pfx/drive_c/users/steamuser/AppData/Roaming/CyberMP/config.json"
+python3 -I - "$CONF" "$(game_win_path)" <<'PY' || say "Enter the game path in the launcher / укажи путь к игре в лаунчере: $(game_win_path)"
+import json, os, sys
+conf, game = sys.argv[1:]
+try:
+    with open(conf, encoding="utf-8") as f: data = json.load(f)
+except FileNotFoundError: data = {}
+if not data.get("gameLocation"):
+    data["gameLocation"] = game
+    os.makedirs(os.path.dirname(conf), exist_ok=True)
+    with open(conf + ".tmp", "w", encoding="utf-8") as f: json.dump(data, f, indent="\t", ensure_ascii=False)
+    os.replace(conf + ".tmp", conf)
+PY
+
+say "Done. Next time start CyberMP from the app menu. / Готово. Дальше запускай CyberMP из меню приложений."
+if [[ -n $START ]]; then
+  say "Starting the launcher / запускаю лаунчер"
+  exec 9>&-
+  setsid -f "$BIN" </dev/null >/dev/null 2>&1
+fi
