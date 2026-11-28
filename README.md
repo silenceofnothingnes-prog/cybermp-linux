@@ -4,7 +4,10 @@
 
 ## Русский
 
-Скрипты ставят и запускают Windows-версию мультиплеера CyberMP для Cyberpunk 2077 через Proton.
+Адаптация официального лаунчера CyberMP (мультиплеер для Cyberpunk 2077) для работы на Linux.
+
+**Это не нативный порт и не другой лаунчер.** CyberMP выпускается только для Windows. Скрипты ставят официальный лаунчер без изменений, запускают его через Steam Proton и обходят ошибки, из-за которых мод на Linux не работает: старый Visual C++, ошибку 126, скрытую CUDA на NVIDIA.
+
 Файлов мода и игры здесь нет: мод скачивается с официального GitHub и сверяется по SHA-256.
 Проект не связан с CyberMP и CD PROJEKT RED.
 
@@ -20,8 +23,7 @@
 1. Запусти Steam, закрой Cyberpunk.
 2. Скачай и установи:
 
-       git clone https://github.com/silenceofnothingnes-prog/cybermp-linux.git
-       bash cybermp-linux/install.sh
+       curl -fLO https://github.com/silenceofnothingnes-prog/cybermp-linux/releases/latest/download/cybermp-linux.tar.gz && tar xzf cybermp-linux.tar.gz && bash cybermp-linux/install.sh
 
 3. Нажми Enter. Установщик сам скачает CyberMP (813 МБ) с официального GitHub, укажет лаунчеру путь к игре и запустит его. Отдельно ничего скачивать не нужно.
 4. Выбери сервер и подключись. Первая загрузка может быть долгой. В следующий раз запускай CyberMP из меню приложений.
@@ -52,7 +54,10 @@
 
 ## English
 
-Scripts that install and run the Windows version of the CyberMP multiplayer mod for Cyberpunk 2077 through Proton.
+An adaptation of the official CyberMP launcher (multiplayer for Cyberpunk 2077) for running on Linux.
+
+**This is not a native port or a different launcher.** CyberMP is released for Windows only. These scripts install the official launcher unmodified, run it through Steam Proton and work around the errors that keep the mod from working on Linux: the old Visual C++ runtime, error 126, and hidden CUDA on NVIDIA.
+
 No mod or game files are included: the mod is downloaded from its official GitHub and checked by SHA-256.
 Not affiliated with CyberMP or CD PROJEKT RED.
 
@@ -68,8 +73,7 @@ Not affiliated with CyberMP or CD PROJEKT RED.
 1. Start Steam, close Cyberpunk.
 2. Download and install:
 
-       git clone https://github.com/silenceofnothingnes-prog/cybermp-linux.git
-       bash cybermp-linux/install.sh
+       curl -fLO https://github.com/silenceofnothingnes-prog/cybermp-linux/releases/latest/download/cybermp-linux.tar.gz && tar xzf cybermp-linux.tar.gz && bash cybermp-linux/install.sh
 
 3. Press Enter. The installer downloads CyberMP (813 MB) from its official GitHub, sets the game path and starts the launcher. Nothing else to download.
 4. Pick a server and connect. The first load can take a while. Next time start CyberMP from the app menu.
